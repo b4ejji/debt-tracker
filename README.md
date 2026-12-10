@@ -2,7 +2,7 @@
 
 A blazing-fast, offline-first Progressive Web App (PWA) designed to track personal debts, loans, and shared expenses. Built with a focus on simplicity, speed, and a native iOS-like user experience.
 
-🔗 **[Live Demo](https://nh4tkunlk123.github.io/debt-tracker/)**
+🔗 **[Live Demo](https://b4ejji.github.io/debt-tracker/)**
 
 ## ✨ Features
 
@@ -28,7 +28,7 @@ This repository contains the `debt-tracker` app. To run this project locally on 
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/nh4tkunlk123/debt-tracker.git
+git clone https://github.com/b4ejji/debt-tracker.git
 cd debt-tracker/debt-tracker
 ```
 
@@ -55,3 +55,4 @@ This app was built to solve the common UX flaws in traditional ledger apps. Inst
 ## 📜 License
 
 This project is open-source and available under the MIT License.
+
