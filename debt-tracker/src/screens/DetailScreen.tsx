@@ -36,8 +36,8 @@ export const DetailScreen: React.FC = () => {
   };
 
   let balanceColor = 'var(--text-primary)';
-  if (balance > 0) balanceColor = 'var(--danger-color)';
-  else if (balance < 0) balanceColor = 'var(--success-color)';
+  if (balance > 0) balanceColor = 'var(--success-color)';
+  else if (balance < 0) balanceColor = 'var(--danger-color)';
 
   return (
     <div className="flex-col animate-scale-in" style={{ height: '100%' }}>

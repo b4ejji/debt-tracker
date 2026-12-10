@@ -10,8 +10,8 @@ interface PersonCardProps {
 
 export const PersonCard: React.FC<PersonCardProps> = ({ person, balance, onClick }) => {
   let balanceColor = 'var(--text-secondary)';
-  if (balance > 0) balanceColor = 'var(--danger-color)';
-  else if (balance < 0) balanceColor = 'var(--success-color)';
+  if (balance > 0) balanceColor = 'var(--success-color)';
+  else if (balance < 0) balanceColor = 'var(--danger-color)';
 
   const formatBalance = (amount: number) => {
     return (amount > 0 ? '+' : '') + amount.toLocaleString('en-US');
