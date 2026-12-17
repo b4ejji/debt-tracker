@@ -23,6 +23,7 @@ interface DebtContextType {
   deletePerson: (id: string) => void;
   addTransaction: (personId: string, amount: number, note: string) => void;
   deleteTransaction: (id: string) => void;
+  replaceAllData: (people: Person[], transactions: Transaction[]) => void;
   getPersonBalance: (personId: string) => number;
   getTotalLent: () => number;
   lastUsedPersonId: string | null;
@@ -88,6 +89,13 @@ export const DebtProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setTransactions((prev) => prev.filter((t) => t.id !== id));
   };
 
+  const replaceAllData = (nextPeople: Person[], nextTransactions: Transaction[]) => {
+    localStorage.setItem('debt-people-v2', JSON.stringify(nextPeople));
+    localStorage.setItem('debt-records-v3', JSON.stringify(nextTransactions));
+    setPeople(nextPeople);
+    setTransactions(nextTransactions);
+  };
+
   const getPersonBalance = (personId: string) => {
     return transactions
       .filter((t) => t.personId === personId)
@@ -107,6 +115,7 @@ export const DebtProvider: React.FC<{ children: React.ReactNode }> = ({ children
         deletePerson,
         addTransaction,
         deleteTransaction,
+        replaceAllData,
         getPersonBalance,
         getTotalLent,
         lastUsedPersonId,
