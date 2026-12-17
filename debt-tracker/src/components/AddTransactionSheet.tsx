@@ -99,7 +99,25 @@ export const AddTransactionSheet: React.FC<AddTransactionSheetProps> = ({ isOpen
   if (activeColor === 'action-red') displayColor = 'var(--danger-color)';
 
   return (
-    <BottomSheet isOpen={isOpen} onClose={onClose} title={t('newTransaction')}>
+    <BottomSheet
+      isOpen={isOpen}
+      onClose={onClose}
+      title={t('newTransaction')}
+      footer={(
+        <button
+          className="btn-primary"
+          onClick={handleSaveTransaction}
+          disabled={!txAmount || txAmount === '0' || !selectedPersonId}
+          style={{
+            opacity: (!txAmount || txAmount === '0' || !selectedPersonId) ? 0.5 : 1,
+            padding: '14px',
+            borderRadius: 'var(--radius-sm)'
+          }}
+        >
+          {t('save')}
+        </button>
+      )}
+    >
       <div className="flex-col">
         {/* Person Selector */}
         <select 
@@ -151,19 +169,6 @@ export const AddTransactionSheet: React.FC<AddTransactionSheetProps> = ({ isOpen
           onQuickAdd={handleQuickAdd}
         />
 
-        <button 
-          className="btn-primary" 
-          onClick={handleSaveTransaction}
-          disabled={!txAmount || txAmount === '0' || !selectedPersonId}
-          style={{ 
-            opacity: (!txAmount || txAmount === '0' || !selectedPersonId) ? 0.5 : 1,
-            marginTop: '12px',
-            padding: '14px',
-            borderRadius: 'var(--radius-sm)'
-          }}
-        >
-          {t('save')}
-        </button>
       </div>
     </BottomSheet>
   );

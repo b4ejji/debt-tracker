@@ -6,9 +6,10 @@ interface BottomSheetProps {
   onClose: () => void;
   title: string;
   children: React.ReactNode;
+  footer?: React.ReactNode;
 }
 
-export const BottomSheet: React.FC<BottomSheetProps> = ({ isOpen, onClose, title, children }) => {
+export const BottomSheet: React.FC<BottomSheetProps> = ({ isOpen, onClose, title, children, footer }) => {
   const sheetRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
   const startY = useRef(0);
@@ -105,6 +106,7 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({ isOpen, onClose, title
         <div style={{ overflowY: 'auto', flex: 1, paddingBottom: '24px' }}>
           {children}
         </div>
+        {footer && <div className="bottom-sheet-footer">{footer}</div>}
       </div>
     </>
   );
